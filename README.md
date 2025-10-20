@@ -130,3 +130,5 @@ functions and configure it.
 
 It is expected that modification of this state will be via an interface
 that is used by the Governance layer.
+<br>## Welcome to Collateralized Debt<br>Maker's DAI is collateralized DeFi stablecoin—new contributors, start with the MCD tutorial for your first vault. Tip: Use Oasis for borrowing! <br>
+
