@@ -80,7 +80,7 @@ contract LinearDecrease is Abacus {
     //
     // Returns y = top * ((tau - dur) / tau)
     //
-    // Note the internal call to mul multiples by RAY, thereby ensuring that the rmul calculation
+    // Note the internal call to mul multiplies by RAY, thereby ensuring that the rmul calculation
     // which utilizes top and tau (RAY values) is also a RAY value.
     function price(uint256 top, uint256 dur) override external view returns (uint256) {
         if (dur >= tau) return 0;
