@@ -162,7 +162,7 @@ contract Cat {
         vow.fess(mul(dart, rate));
 
         { // Avoid stack too deep
-            // This calcuation will overflow if dart*rate exceeds ~10^14,
+            // This calculation will overflow if dart*rate exceeds ~10^14,
             // i.e. the maximum dunk is roughly 100 trillion DAI.
             uint256 tab = mul(mul(dart, rate), milk.chop) / WAD;
             litter = add(litter, tab);
