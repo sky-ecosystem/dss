@@ -28,6 +28,10 @@ interface Hevm {
     function store(address,bytes32,bytes32) external;
 }
 
+interface Vm {
+    function expectRevert(bytes calldata) external;
+}
+
 contract ClipperTest is DSTest {
     Hevm hevm;
 
@@ -226,5 +230,21 @@ contract ClipperTest is DSTest {
         hevm.warp(startTime + 360 * 10);           // 60min in, 10/10 done
         price = calc.price(top, now - tic);
         assertEq(price, 0);
+    }
+
+    // --- Revert tests for zero-value parameter validation ---
+
+    // LinearDecrease must reject tau = 0 to prevent division-by-zero in price()
+    function test_linear_decrease_tau_zero_reverts() public {
+        LinearDecrease calc = new LinearDecrease();
+        Vm(address(CHEAT_CODE)).expectRevert(bytes("LinearDecrease/tau-is-zero"));
+        calc.file(bytes32("tau"), 0);
+    }
+
+    // StairstepExponentialDecrease must reject step = 0 to prevent division-by-zero in price()
+    function test_stairstep_step_zero_reverts() public {
+        StairstepExponentialDecrease calc = new StairstepExponentialDecrease();
+        Vm(address(CHEAT_CODE)).expectRevert(bytes("StairstepExponentialDecrease/step-is-zero"));
+        calc.file(bytes32("step"), 0);
     }
 }
