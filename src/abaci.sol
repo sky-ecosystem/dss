@@ -54,7 +54,7 @@ contract LinearDecrease is Abacus {
 
     // --- Administration ---
     function file(bytes32 what, uint256 data) external auth {
-        if (what ==  "tau") tau = data;
+        if (what ==  "tau") require((tau = data) > 0, "LinearDecrease/tau-is-zero");
         else revert("LinearDecrease/file-unrecognized-param");
         emit File(what, data);
     }
@@ -120,7 +120,7 @@ contract StairstepExponentialDecrease is Abacus {
     // --- Administration ---
     function file(bytes32 what, uint256 data) external auth {
         if      (what ==  "cut") require((cut = data) <= RAY, "StairstepExponentialDecrease/cut-gt-RAY");
-        else if (what == "step") step = data;
+        else if (what == "step") require((step = data) > 0, "StairstepExponentialDecrease/step-is-zero");
         else revert("StairstepExponentialDecrease/file-unrecognized-param");
         emit File(what, data);
     }
