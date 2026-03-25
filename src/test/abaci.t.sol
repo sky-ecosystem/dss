@@ -227,4 +227,42 @@ contract ClipperTest is DSTest {
         price = calc.price(top, now - tic);
         assertEq(price, 0);
     }
+
+    // --- Zero-value validation tests (security hardening) ---
+
+    function test_revert_linear_decrease_tau_zero() public {
+        LinearDecrease calc = new LinearDecrease();
+        try calc.file(bytes32("tau"), 0) {
+            assertTrue(false, "LinearDecrease/tau-zero: expected revert");
+        } catch {
+            assertTrue(true);
+        }
+    }
+
+    function test_revert_stairstep_exp_decrease_step_zero() public {
+        StairstepExponentialDecrease calc = new StairstepExponentialDecrease();
+        try calc.file(bytes32("step"), 0) {
+            assertTrue(false, "StairstepExponentialDecrease/step-zero: expected revert");
+        } catch {
+            assertTrue(true);
+        }
+    }
+
+    function test_revert_stairstep_exp_decrease_cut_zero() public {
+        StairstepExponentialDecrease calc = new StairstepExponentialDecrease();
+        try calc.file(bytes32("cut"), 0) {
+            assertTrue(false, "StairstepExponentialDecrease/cut-zero: expected revert");
+        } catch {
+            assertTrue(true);
+        }
+    }
+
+    function test_revert_exp_decrease_cut_zero() public {
+        ExponentialDecrease calc = new ExponentialDecrease();
+        try calc.file(bytes32("cut"), 0) {
+            assertTrue(false, "ExponentialDecrease/cut-zero: expected revert");
+        } catch {
+            assertTrue(true);
+        }
+    }
 }
