@@ -208,7 +208,7 @@ contract ExponentialDecrease is Abacus {
 
     // --- Administration ---
     function file(bytes32 what, uint256 data) external auth {
-        if      (what ==  "cut") require((cut = data) <= RAY, "ExponentialDecrease/cut-gt-RAY");
+        if      (what ==  "cut") { require(data > 0, "ExponentialDecrease/cut-zero"); require((cut = data) <= RAY, "ExponentialDecrease/cut-gt-RAY"); }
         else revert("ExponentialDecrease/file-unrecognized-param");
         emit File(what, data);
     }
