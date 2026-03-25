@@ -256,4 +256,13 @@ contract ClipperTest is DSTest {
             assertTrue(true);
         }
     }
+
+    function test_revert_exp_decrease_cut_zero() public {
+        ExponentialDecrease calc = new ExponentialDecrease();
+        try calc.file(bytes32("cut"), 0) {
+            assertTrue(false, "ExponentialDecrease/cut-zero: expected revert");
+        } catch {
+            assertTrue(true);
+        }
+    }
 }
