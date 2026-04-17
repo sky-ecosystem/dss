@@ -6,6 +6,13 @@ This is a more in depth description of the Dai core contracts. The
 previous iteration of Dai was called Single Collateral Dai (SCD), or
 `sai`, and is found at https://github.com/makerdao/sai
 
+## Documentation
+
+- **[DSS (Mintlify)](https://mintlify.wiki/sky-ecosystem/dss)** — Reference for this repository’s contract structure: core accounting (Vat), liquidations, rates (Jug, Pot), settlement (Vow, End), and how the pieces fit together.
+- **[Sky Protocol developer portal](https://developers.skyeco.com/)** — Broader ecosystem documentation (tokens, vaults, governance, peg modules, bridges, etc.). Use it alongside this guide when you need product- or integration-level detail rather than low-level `dss` layout.
+
+The [wiki](https://github.com/makerdao/dss/wiki) and this file remain the in-repo narrative; Mintlify is useful for navigating contracts by name and subsystem.
+
 
 ## Tooling
 

@@ -8,7 +8,11 @@ whitepaper.
 
 ## Additional Documentation
 
-`dss` is also documented in the [wiki](https://github.com/makerdao/dss/wiki) and in [DEVELOPING.md](https://github.com/makerdao/dss/blob/master/DEVELOPING.md)
+`dss` is also documented in the [wiki](https://github.com/makerdao/dss/wiki) and in [DEVELOPING.md](https://github.com/makerdao/dss/blob/master/DEVELOPING.md).
+
+**Contract structure and core interfaces:** the Sky ecosystem publishes [DSS documentation](https://mintlify.wiki/sky-ecosystem/dss) (built with [Mintlify](https://mintlify.com)), including the Vat, liquidations, stability fees, Dai Savings Rate, and settlement.
+
+**Protocol and product documentation:** for tokens, vaults, governance, bridges, and other Sky-facing integration topics, see the [Sky Protocol developer portal](https://developers.skyeco.com/).
 
 ## Design Considerations
 
